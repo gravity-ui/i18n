@@ -13,6 +13,12 @@ describe('typograf', () => {
         expect(typograf(INPUT_SIMPLE, LANG, DEFAULT_TYPOGRAF_CONFIG)).toEqual('Simple string');
     });
 
+    it.each(['kk', 'kk-KZ'])('preserves text for an unconfigured locale (%s)', (locale) => {
+        const text = 'Сәлем, {name}! 10 кг';
+
+        expect(typograf(text, locale, DEFAULT_TYPOGRAF_CONFIG)).toBe(text);
+    });
+
     it('markdown text with typograf', () => {
         const text = transformMarkdownToHTML(INPUT_MARKDOWN);
 
