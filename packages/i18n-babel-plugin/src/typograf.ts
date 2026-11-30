@@ -25,17 +25,17 @@ const localeByLang: Record<string, string[]> = {
     en: ['en-US', 'ru'],
 };
 
-const typografByLang: Record<string, Typograf> = {
-    ru: new Typograf({locale: localeByLang['ru']!}),
-    en: new Typograf({locale: localeByLang['en']!}),
-};
+const typografByLang = new Map([
+    ['ru', new Typograf({locale: localeByLang['ru']!})],
+    ['en', new Typograf({locale: localeByLang['en']!})],
+]);
 
 export function typograf(text: string, origLocale: string, typografConfig: TypografConfig) {
     const locale = normalizeLocale(origLocale);
-    const tp = typografByLang[locale];
+    const tp = typografByLang.get(locale);
 
     if (!tp) {
-        throw new Error(`Typograf dont support locale '${locale}'`);
+        return text;
     }
 
     const {disabled, enabled} = typografConfig;
