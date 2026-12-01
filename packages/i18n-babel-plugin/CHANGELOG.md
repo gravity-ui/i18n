@@ -1,3 +1,13 @@
+## 1.5.1 (2026-12-01)
+
+### 🩹 Fixes
+
+- **i18n-babel-plugin:** preserve text for locales without a formatter ([#89](https://github.com/gravity-ui/i18n/pull/89))
+
+### ❤️ Thank You
+
+- nikita-jpg @nikita-jpg
+
 ## 1.5.0 (2026-08-12)
 
 ### 🚀 Features

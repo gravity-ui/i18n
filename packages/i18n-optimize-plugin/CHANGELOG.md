@@ -1,3 +1,9 @@
+## 1.5.5 (2026-12-01)
+
+### 🧱 Updated Dependencies
+
+- Updated @gravity-ui/i18n-babel-plugin to 1.5.1
+
 ## 1.5.4 (2026-11-27)
 
 ### 🩹 Fixes
