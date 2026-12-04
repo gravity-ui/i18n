@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
+    "i18n:types": "i18n-cli generate-types src/external-library --output src/external-library/translations.generated.ts --manifest src/external-library/translations.manifest.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "preview": "vite preview"

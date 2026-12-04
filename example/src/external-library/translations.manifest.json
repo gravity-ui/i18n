@@ -1,0 +1,22 @@
+{
+    "InviteDialog": {
+        "cancel": {
+            "ru": "Отменить",
+            "en": "Cancel"
+        },
+        "send": {
+            "ru": "Отправить приглашение",
+            "en": "Send invitation"
+        },
+        "title": {
+            "ru": "Пригласить пользователя",
+            "en": "Invite a user"
+        }
+    },
+    "TaskCounter": {
+        "tasks": {
+            "ru": "{count, plural, one {# задача} few {# задачи} many {# задач} other {# задачи}}",
+            "en": "{count, plural, one {# task} other {# tasks}}"
+        }
+    }
+}

@@ -40,4 +40,11 @@ export default [
             ],
         },
     },
+    {
+        // Plays the role of a separate library that is not synchronized with TMS
+        files: ['src/external-library/**'],
+        rules: {
+            'i18n-eslint-plugin/auto-generate-translation-message-id': 'off',
+        },
+    },
 ];
