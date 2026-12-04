@@ -29,6 +29,8 @@ export type GenerateTranslationsFileParams = {
     messages: MessageWithPlacementMeta[];
     exportAliases?: ExportAliases;
     declarationType?: DeclarationType;
+    /** Kept as the second argument: `intl.createMessages({...}, {namespace})` */
+    namespace?: string;
 };
 
 function prettifyMultilineICU(message: string): string {
@@ -238,7 +240,18 @@ export function generateTranslationsFileContent(params: GenerateTranslationsFile
 
         const methodCall = b.callExpression(
             b.memberExpression(b.identifier('intl'), b.identifier('createMessages')),
-            [messagesObject],
+            params.namespace
+                ? [
+                      messagesObject,
+                      b.objectExpression([
+                          b.property(
+                              'init',
+                              b.identifier('namespace'),
+                              b.literal(params.namespace),
+                          ),
+                      ]),
+                  ]
+                : [messagesObject],
         );
 
         declaration = b.exportNamedDeclaration(
