@@ -13,6 +13,7 @@ import {
     isFallbackOnEmptyString,
     memoize,
     onErrorFactory,
+    validateExternalFallbackLocales,
     validateLocale,
 } from '@gravity-ui/i18n-core';
 
@@ -115,6 +116,8 @@ export function createIntl<AvailableLocale extends string>(
                 // TODO Add message
                 throw new Error('');
             }
+
+            validateExternalFallbackLocales(locale, resolvedIntlConfig, externalMessages);
 
             const intlFormatters = getIntlFormatters(coreIntl);
             const formatters = getFormatters(coreIntl.formatters);

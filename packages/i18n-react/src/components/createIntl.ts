@@ -10,6 +10,7 @@ import {
     isFallbackOnEmptyString,
     onErrorFactory,
     shouldFormatBySourceLocale,
+    validateExternalFallbackLocales,
     validateLocale,
     withExternalLocales,
 } from '@gravity-ui/i18n-core';
@@ -112,6 +113,8 @@ export function createIntl<AvailableLocale extends string>(
         if (!validateLocale(locale, withExternalLocales(resolvedIntlConfig, externalMessages))) {
             return;
         }
+
+        validateExternalFallbackLocales(locale, resolvedIntlConfig, externalMessages);
 
         clearCacheOnPlace(cache);
         currentLocale = locale;

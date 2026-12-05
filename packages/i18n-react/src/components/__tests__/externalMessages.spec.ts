@@ -170,4 +170,89 @@ describe('external messages', () => {
 
         expect(t('send')).toBe('Пригласить');
     });
+
+    describe('fallbackLocales of a registered locale', () => {
+        const createIntlWithWarnings = (
+            defaultFallback: 'key' | 'en' = 'key',
+        ): {intl: ReturnType<typeof createIntl<'ru' | 'en'>>; warnings: string[]} => {
+            const warnings: string[] = [];
+            const intl = createIntl<'ru' | 'en'>({
+                allowedLocales: ['ru', 'en'],
+                defaultFallback,
+                locale: 'ru',
+                onWarn: (warning) => warnings.push(warning),
+            });
+
+            return {intl, warnings};
+        };
+
+        it('should warn about locales that are neither allowed nor registered', () => {
+            const {intl, warnings} = createIntlWithWarnings();
+            const {t} = intl.createMessages(
+                {send: {ru: 'Отправить', en: 'Send'}},
+                {namespace: 'InviteDialog'},
+            );
+
+            intl.registerMessages('kk', {InviteDialog: {}}, {fallbackLocales: ['rru', 'en']});
+            intl.setLocale('kk');
+
+            expect(t('send')).toBe('Send');
+            expect(warnings).toEqual([
+                'Unknown fallback locales for registered locale "kk": "rru". They are neither in config.allowedLocales nor registered.',
+            ]);
+        });
+
+        it('should warn when no usable fallback locale is left', () => {
+            const {intl, warnings} = createIntlWithWarnings();
+
+            intl.registerMessages('kk', {InviteDialog: {}}, {fallbackLocales: ['rru']});
+            intl.setLocale('kk');
+
+            expect(warnings).toHaveLength(2);
+            expect(warnings[1]).toBe(
+                'Registered locale "kk" has no fallback locales. Keys without translation use config.defaultFallback.',
+            );
+        });
+
+        it('should warn when fallbackLocales are not passed and config has no fallback locale', () => {
+            const {intl, warnings} = createIntlWithWarnings();
+
+            intl.registerMessages('kk', {InviteDialog: {}});
+            intl.setLocale('kk');
+
+            expect(warnings).toEqual([
+                'Registered locale "kk" has no fallback locales. Keys without translation use config.defaultFallback.',
+            ]);
+        });
+
+        it('should use defaultFallback locale of the config when fallbackLocales are not passed', () => {
+            const {intl, warnings} = createIntlWithWarnings('en');
+            const {t} = intl.createMessages(
+                {send: {ru: 'Отправить', en: 'Send'}},
+                {namespace: 'InviteDialog'},
+            );
+
+            intl.registerMessages('kk', {InviteDialog: {}});
+            intl.setLocale('kk');
+
+            expect(t('send')).toBe('Send');
+            expect(warnings).toEqual([]);
+        });
+
+        it('should accept another registered locale regardless of registration order', () => {
+            const {intl, warnings} = createIntlWithWarnings();
+            const {t} = intl.createMessages(
+                {send: {ru: 'Отправить', en: 'Send'}, cancel: {ru: 'Отменить', en: 'Cancel'}},
+                {namespace: 'InviteDialog'},
+            );
+
+            intl.registerMessages('uz', {InviteDialog: {}}, {fallbackLocales: ['kk', 'ru']});
+            intl.registerMessages('kk', {InviteDialog: {send: 'Жіберу'}});
+            intl.setLocale('uz');
+
+            expect(t('send')).toBe('Жіберу');
+            expect(t('cancel')).toBe('Отменить');
+            expect(warnings).toEqual([]);
+        });
+    });
 });

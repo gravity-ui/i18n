@@ -2,6 +2,8 @@ import type {MessageValue, PluralValue} from '@gravity-ui/i18n-types';
 
 import type {ResolvedIntlConfig} from '../types';
 
+import {getFallbackLocalesList} from './fallbacks';
+
 /**
  * Translations registered from outside of the package that owns the messages.
  * Shape: `{[namespace]: {[key]: value}}`.
@@ -128,6 +130,55 @@ export function withExternalLocales<
             ...registry.getFallbackLocales(),
         },
     };
+}
+
+/**
+ * Checks the fallback chain of a locale registered from outside. A typo in `fallbackLocales`
+ * is silent otherwise: unknown locales are skipped and untranslated keys go to `defaultFallback`.
+ * Called when the locale is selected, not when it is registered, so the order of registrations
+ * does not matter.
+ */
+export function validateExternalFallbackLocales<AvailableLocale extends string>(
+    locale: string,
+    config: Pick<
+        ResolvedIntlConfig<never, AvailableLocale>,
+        | 'allowedLocales'
+        | 'fallbackLocales'
+        | 'onWarn'
+        | 'disableUseLocaleLangAsFallback'
+        | 'defaultFallback'
+    >,
+    registry: ExternalMessagesRegistry,
+) {
+    const externalLocales = registry.getLocales();
+
+    if (!externalLocales.includes(locale)) {
+        return;
+    }
+
+    const knownLocales = new Set<string>([...config.allowedLocales, ...externalLocales]);
+    const unknownLocales = (registry.getFallbackLocales()[locale] ?? []).filter(
+        (fallbackLocale) => !knownLocales.has(fallbackLocale),
+    );
+
+    if (unknownLocales.length > 0) {
+        config.onWarn?.(
+            `Unknown fallback locales for registered locale "${locale}": ${unknownLocales
+                .map((unknownLocale) => `"${unknownLocale}"`)
+                .join(', ')}. They are neither in config.allowedLocales nor registered.`,
+        );
+    }
+
+    const usableFallbackLocales = getFallbackLocalesList(
+        locale,
+        withExternalLocales(config, registry),
+    ).filter((fallbackLocale) => knownLocales.has(fallbackLocale));
+
+    if (usableFallbackLocales.length === 0) {
+        config.onWarn?.(
+            `Registered locale "${locale}" has no fallback locales. Keys without translation use config.defaultFallback.`,
+        );
+    }
 }
 
 const getLanguage = (locale: string) => {

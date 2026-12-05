@@ -1,4 +1,4 @@
-import type {RegisterMessagesOptions} from '@gravity-ui/i18n-react';
+import i18nConfig from '../i18n.config';
 
 import {intl} from './intl';
 // Public contract of the library: namespaces and keys available for translation.
@@ -7,10 +7,20 @@ import type {PartialTranslations} from './translations.generated';
 
 export type {PartialTranslations};
 
+type LibraryLocale = (typeof i18nConfig.allowedLocales)[number];
+
+export interface RegisterTranslationsOptions {
+    /**
+     * Narrowed to the locales of the library: a typo breaks the build of the application.
+     * The core accepts any string here and only warns about unknown locales at runtime.
+     */
+    fallbackLocales?: LibraryLocale[];
+}
+
 export const registerTranslations = (
     locale: string,
     translations: PartialTranslations,
-    options?: RegisterMessagesOptions,
+    options?: RegisterTranslationsOptions,
 ) => {
     intl.registerMessages(locale, translations, options);
 };

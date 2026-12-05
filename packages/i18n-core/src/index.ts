@@ -28,6 +28,7 @@ export {
     createExternalMessagesRegistry,
     isExternalMessageDefined,
     shouldFormatBySourceLocale,
+    validateExternalFallbackLocales,
     withExternalLocales,
 } from './utils/externalMessages';
 export type {

@@ -29,4 +29,20 @@ describe('external messages', () => {
 
         expect(tRu('send')).toBe('Отправить');
     });
+
+    it('should warn about unknown fallback locales of a registered locale', () => {
+        const warnings: string[] = [];
+        const intl = createIntl({
+            allowedLocales: ['ru', 'en'],
+            defaultFallback: 'key',
+            onWarn: (warning) => warnings.push(warning),
+        });
+
+        intl.registerMessages('kk', {InviteDialog: {}}, {fallbackLocales: ['rru', 'ru']});
+        intl.getLocaleInstance('kk');
+
+        expect(warnings).toEqual([
+            'Unknown fallback locales for registered locale "kk": "rru". They are neither in config.allowedLocales nor registered.',
+        ]);
+    });
 });
