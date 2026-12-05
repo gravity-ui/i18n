@@ -1,11 +1,12 @@
 import {createIntl} from '@gravity-ui/i18n-react';
 
-// The library owns only official locales. Everything else comes from outside.
-export const allowedLocales = ['ru', 'en'] as const;
+import i18nConfig from '../i18n.config';
+
+const {allowedLocales, defaultFallback} = i18nConfig;
 
 export const intl = createIntl({
     allowedLocales: [...allowedLocales],
-    defaultFallback: 'key',
+    defaultFallback,
     locale: 'ru',
     onError: (error) => {
         console.error(error);

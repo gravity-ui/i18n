@@ -1,5 +1,5 @@
 {
-  "name": "example",
+  "name": "example-app",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -7,13 +7,13 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "i18n:types": "i18n-cli generate-types src/external-library --output src/external-library/translations.generated.ts --manifest src/external-library/translations.manifest.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "preview": "vite preview"
   },
   "dependencies": {
     "@gravity-ui/i18n-react": "workspace:*",
+    "example-library": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-router-dom": "^6.26.1"

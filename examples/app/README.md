@@ -12,7 +12,7 @@ This project includes:
 
 - Linting rules for [eslint-plugin-i18n](./eslint.config.js)
 
-- [i18n-optimize-plugin](../packages/i18n-optimize-plugin/README.md) plugin for text optimization and markdown support
+- [i18n-optimize-plugin](../../packages/i18n-optimize-plugin/README.md) plugin for text optimization and markdown support
 
 
 ## Running the project

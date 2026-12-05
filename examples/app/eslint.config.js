@@ -24,7 +24,8 @@ export default [
                 'error',
                 {
                     exclusions: {
-                        aliases: ['@shared/i18n'],
+                        // 'example-library/i18n' is a public entry of the library, not an i18n.ts file
+                        aliases: ['@shared/i18n', 'example-library/i18n'],
                         filePathsMatchers: [/shared\/i18n\/*/],
                     },
                 },
@@ -38,13 +39,6 @@ export default [
                     jsxI18nSpecifier: ['Message', 'CommonMessage'],
                 },
             ],
-        },
-    },
-    {
-        // Plays the role of a separate library that is not synchronized with TMS
-        files: ['src/external-library/**'],
-        rules: {
-            'i18n-eslint-plugin/auto-generate-translation-message-id': 'off',
         },
     },
 ];

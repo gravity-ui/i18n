@@ -3,8 +3,8 @@ import React from 'react';
 import {Flex, Text} from '@gravity-ui/uikit';
 import {ExampleSection} from 'components/ExampleSection';
 
-import {InviteDialog, TaskCounter} from '../../external-library';
-import {getLang, registerTranslations, setLang} from '../../external-library/translations';
+import {InviteDialog, TaskCounter} from 'example-library';
+import {getLang, registerTranslations, setLang} from 'example-library/i18n';
 
 import {kk} from './kk';
 

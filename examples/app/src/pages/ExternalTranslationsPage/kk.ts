@@ -1,4 +1,4 @@
-import type {PartialTranslations} from '../../external-library/translations';
+import type {PartialTranslations} from 'example-library/i18n';
 
 // The service owns this dictionary. It is partial: missing keys fall back to `ru`.
 export const kk: PartialTranslations = {
