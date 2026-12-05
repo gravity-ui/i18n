@@ -15,3 +15,8 @@ export type PartialTranslations = {
         tasks?: Translation;
     };
 };
+
+/** Locales the package has its own texts for */
+export const locales = ['ru', 'en'] as const;
+
+export type Locale = (typeof locales)[number];

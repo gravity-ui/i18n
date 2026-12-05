@@ -100,6 +100,15 @@ export type PartialTranslations = {
 `);
     });
 
+    it('should generate locales of the package', async () => {
+        const namespaces = collectNamespaces([await parse('TaskCounter/i18n.ts', taskCounter)]);
+        const content = generateTranslationsTypesContent(namespaces, {locales: ['ru', 'en']});
+
+        expect(content).toContain('export const locales = ["ru", "en"] as const;');
+        expect(content).toContain('export type Locale = (typeof locales)[number];');
+        expect(generateTranslationsTypesContent(namespaces)).not.toContain('locales');
+    });
+
     it('should fail on duplicated namespace', async () => {
         const files = [
             await parse('A/i18n.ts', inviteDialog),

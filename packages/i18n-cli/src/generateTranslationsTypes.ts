@@ -52,9 +52,22 @@ export function collectNamespaces(files: ParseTranslationsFileResult[]): Namespa
 
 export function generateTranslationsTypesContent(
     namespaces: NamespaceMessages[],
-    options: {typeName?: string} = {},
+    options: {typeName?: string; locales?: string[]} = {},
 ): string {
     const typeName = options.typeName ?? 'PartialTranslations';
+
+    // Locales of the package itself: what it has its own texts for and can be used as a fallback
+    const localesText = options.locales
+        ? [
+              '/** Locales the package has its own texts for */',
+              `export const locales = [${options.locales
+                  .map((locale) => JSON.stringify(locale))
+                  .join(', ')}] as const;`,
+              '',
+              'export type Locale = (typeof locales)[number];',
+              '',
+          ]
+        : [];
 
     const namespacesText = namespaces
         .map(({namespace, messages}) => {
@@ -80,6 +93,7 @@ export function generateTranslationsTypesContent(
         namespacesText,
         '};',
         '',
+        ...localesText,
     ].join('\n');
 }
 

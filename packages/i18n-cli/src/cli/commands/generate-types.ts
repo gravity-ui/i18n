@@ -1,6 +1,7 @@
 import {mkdir, writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
 
+import {loadProjectConfig} from '../../config/loadProjectConfig';
 import {
     collectNamespaces,
     generateTranslationsManifest,
@@ -36,7 +37,11 @@ const runGenerateTypes = async (argv: Options) => {
             log(`no namespace, skipped: ${toRelativePath(file.filePath)}`);
         });
 
-    const content = generateTranslationsTypesContent(namespaces, {typeName: argv.typeName});
+    const {allowedLocales} = loadProjectConfig();
+    const content = generateTranslationsTypesContent(namespaces, {
+        typeName: argv.typeName,
+        locales: allowedLocales,
+    });
     await writeOutput(argv.output, await formatCode(content, toAbsolutePath(argv.output)));
 
     const keysCount = namespaces.reduce((acc, {messages}) => acc + messages.length, 0);
@@ -50,7 +55,8 @@ const runGenerateTypes = async (argv: Options) => {
 };
 
 const DESCRIPTION = `Генерирует тип словаря для переводов, которые сервис регистрирует снаружи:
-неймспейсы и ключи всех i18n-файлов с namespace в переданной директории.`;
+неймспейсы и ключи всех i18n-файлов с namespace в переданной директории,
+а также список локалей пакета из allowedLocales конфига.`;
 
 export const generateTypes: Command<Commands.GenerateTypes, Options> = createCommand(() => ({
     command: `${Commands.GenerateTypes} [path]`,

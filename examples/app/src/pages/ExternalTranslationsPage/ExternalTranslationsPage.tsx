@@ -4,14 +4,15 @@ import {Flex, Text} from '@gravity-ui/uikit';
 import {ExampleSection} from 'components/ExampleSection';
 
 import {InviteDialog, TaskCounter} from 'example-library';
-import {getLang, registerTranslations, setLang} from 'example-library/i18n';
+import {getLang, locales, registerTranslations, setLang} from 'example-library/i18n';
 
 import {kk} from './kk';
 
 // The service registers its language once, before render
 registerTranslations('kk', kk, {fallbackLocales: ['ru']});
 
-const langs = ['ru', 'en', 'kk'];
+// Locales of the library plus the one brought by the service
+const langs = [...locales, 'kk'];
 
 export const ExternalTranslationsPage = () => {
     const [lang, setLangState] = React.useState(getLang());
