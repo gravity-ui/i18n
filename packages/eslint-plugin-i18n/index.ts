@@ -1,5 +1,6 @@
 import {rule as autoGenerateTranslationMessageId} from './rules/auto-generate-translation-message-id';
 import {rule as detectIncorrectCalls} from './rules/detectIncorrectCalls';
+import {rule as messagesNamespace} from './rules/messages-namespace';
 import {rule as multilineMeta} from './rules/multiline-meta';
 import {rule as normalizeMessages} from './rules/normalize-messages';
 import {rule as restrictI18nImports} from './rules/restrict-i18n-imports';
@@ -16,6 +17,7 @@ export const meta = {
 export const rules = {
     'auto-generate-translation-message-id': autoGenerateTranslationMessageId,
     'detect-incorrect-calls': detectIncorrectCalls,
+    'messages-namespace': messagesNamespace,
     'multiline-meta': multilineMeta,
     'normalize-messages': normalizeMessages,
     'restrict-i18n-imports': restrictI18nImports,

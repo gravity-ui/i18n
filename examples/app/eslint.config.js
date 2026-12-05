@@ -24,8 +24,7 @@ export default [
                 'error',
                 {
                     exclusions: {
-                        // 'example-library/i18n' is a public entry of the library, not an i18n.ts file
-                        aliases: ['@shared/i18n', 'example-library/i18n'],
+                        aliases: ['@shared/i18n'],
                         filePathsMatchers: [/shared\/i18n\/*/],
                     },
                 },

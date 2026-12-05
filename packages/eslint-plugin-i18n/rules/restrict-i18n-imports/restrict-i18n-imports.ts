@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 
 import type {Rule} from 'eslint';
@@ -10,6 +11,60 @@ type RuleOptions = {
         aliases?: string[];
         filePathsMatchers?: RegExp[];
     };
+};
+
+const installedPackagesCache = new Map<string, boolean>();
+
+const getPackageName = (importPath: string) => {
+    const [first, second] = importPath.split('/');
+
+    if (!first || first.startsWith('.')) {
+        return null;
+    }
+
+    if (first.startsWith('@')) {
+        return second ? `${first}/${second}` : null;
+    }
+
+    return first;
+};
+
+/**
+ * `some-library/i18n` is a public entry of an installed package, not an `i18n.ts` file
+ * of the project. A project alias (`@shared/i18n`) has no package in `node_modules`.
+ */
+const isInstalledPackageImport = (importPath: string, filename: string) => {
+    const packageName = getPackageName(importPath);
+
+    if (!packageName || path.isAbsolute(importPath)) {
+        return false;
+    }
+
+    let dir = path.dirname(filename);
+
+    while (true) {
+        const cacheKey = `${dir}\0${packageName}`;
+        let isInstalled = installedPackagesCache.get(cacheKey);
+
+        if (typeof isInstalled === 'undefined') {
+            isInstalled = fs.existsSync(
+                path.join(dir, 'node_modules', packageName, 'package.json'),
+            );
+            installedPackagesCache.set(cacheKey, isInstalled);
+        }
+
+        if (isInstalled) {
+            return true;
+        }
+
+        const parent = path.dirname(dir);
+
+        if (parent === dir) {
+            return false;
+        }
+
+        dir = parent;
+    }
 };
 
 export const rule: Rule.RuleModule = {
@@ -59,6 +114,10 @@ export const rule: Rule.RuleModule = {
                 }
 
                 if (exclusions.aliases?.includes(importPath)) {
+                    return;
+                }
+
+                if (isInstalledPackageImport(importPath, context.filename)) {
                     return;
                 }
 
