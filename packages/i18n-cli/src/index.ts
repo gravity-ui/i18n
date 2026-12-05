@@ -4,6 +4,7 @@ export {
     parseTranslationsFile,
     getMessagesFromObjectExpression,
     getExportAliasesFromPattern,
+    getNamespaceFromCallExpression,
 } from './parseTranslationsFile';
 export type {ParseTranslationsFileArgs, ParseTranslationsFileResult} from './parseTranslationsFile';
 
@@ -16,6 +17,13 @@ export {
 export type {GenerateTranslationsFileParams} from './generateTranslationsFile';
 
 export {parseProjectTranslations} from './parseProjectTranslations';
+
+export {
+    collectNamespaces,
+    generateTranslationsTypesContent,
+    generateTranslationsManifest,
+} from './generateTranslationsTypes';
+export type {NamespaceMessages, TranslationsManifest} from './generateTranslationsTypes';
 
 export {defineConfig} from './config/defineConfig';
 export type {ProjectConfig} from './config/types';

@@ -1,4 +1,6 @@
 import type {
+    CreateMessagesOptions,
+    ExternalMessagesRegistry,
     IntlFormatters as CoreIntlFormatters,
     ResolvedIntlConfig as CoreResolvedIntlConfig,
     ResolvedIntlConfigWithLocale as CoreResolvedIntlConfigWithLocale,
@@ -55,8 +57,16 @@ export interface IntlShape<AvailableLocale extends string>
     > {
     createMessages: <K extends string>(
         messages: Messages<AvailableLocale, K>,
+        options?: CreateMessagesOptions,
     ) => {
         messages: Messages<AvailableLocale, K>;
+        /** Pass it to `useMessages` as the second argument */
+        options?: CreateMessagesOptions;
     };
+    /**
+     * Registers translations for messages used with `namespace`.
+     * Call it before the first `getLocaleInstance` for this locale.
+     */
+    registerMessages: ExternalMessagesRegistry['register'];
     getLocaleInstance: (locale: AvailableLocale | string) => IntlShapeWithLocale<AvailableLocale>;
 }

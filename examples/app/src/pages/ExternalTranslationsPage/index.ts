@@ -1,0 +1,1 @@
+export {ExternalTranslationsPage} from './ExternalTranslationsPage';

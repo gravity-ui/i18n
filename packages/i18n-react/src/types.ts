@@ -1,6 +1,7 @@
 import type React from 'react';
 
 import type {
+    ExternalMessagesRegistry,
     IntlFormatters as CoreIntlFormatters,
     ResolvedIntlConfigWithLocale as CoreResolvedIntlConfig,
     Formatters,
@@ -43,4 +44,10 @@ export interface IntlShape<AvailableLocale extends string>
     createMessages: ReturnType<typeof factoryCreateMessagesFunction<AvailableLocale>>;
     useMessages: ReturnType<typeof factoryCreateMessagesFunction<AvailableLocale>>;
     setLocale: (locale: AvailableLocale | string) => void;
+    /**
+     * Registers translations for messages created with `namespace`.
+     * The locale may be absent from `allowedLocales`: it becomes available for `setLocale`.
+     * Call it before `setLocale` and before the first render.
+     */
+    registerMessages: ExternalMessagesRegistry['register'];
 }

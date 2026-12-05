@@ -174,6 +174,7 @@ const createKeysJob = async (
                 outputPath: i18nPath,
                 messages: [...fileMessages, ...messages],
                 exportAliases: fileExportAliases,
+                namespace: translationsFile.namespace,
             });
 
             log(`${i18nPath} modified`);

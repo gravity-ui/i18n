@@ -1,6 +1,7 @@
 export enum Commands {
     CreateKeys = 'create-keys',
     FindUnused = 'find-unused',
+    GenerateTypes = 'generate-types',
 }
 
 export const pkg: {

@@ -91,6 +91,7 @@ const runFindUnused = async (argv: Options) => {
                 outputPath: localI18nFilePath,
                 messages,
                 exportAliases: translationsFile.exportAliases,
+                namespace: translationsFile.namespace,
             });
             log(`${localI18nFilePath} modified`);
         }

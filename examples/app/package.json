@@ -1,18 +1,19 @@
 {
-  "name": "example",
+  "name": "example-app",
   "private": true,
   "version": "0.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "preview": "vite preview"
   },
   "dependencies": {
     "@gravity-ui/i18n-react": "workspace:*",
+    "example-library": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-router-dom": "^6.26.1"

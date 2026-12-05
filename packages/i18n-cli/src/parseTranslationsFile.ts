@@ -30,7 +30,39 @@ export type ParseTranslationsFileResult = {
     filePath: string;
     exportAliases: ExportAliases;
     declarationType: DeclarationType;
+    /** `namespace` from the second argument of `createMessages`, if it is set */
+    namespace?: string;
 };
+
+/** Reads `namespace` from `createMessages({...}, {namespace: '...'})`. */
+export function getNamespaceFromCallExpression(node: TSESTree.CallExpression): string | undefined {
+    const options = node.arguments[1];
+
+    if (!options || options.type !== AST_NODE_TYPES.ObjectExpression) {
+        return undefined;
+    }
+
+    for (const prop of options.properties) {
+        if (
+            prop.type === AST_NODE_TYPES.Property &&
+            !prop.computed &&
+            parseStringValue(prop.key) === 'namespace'
+        ) {
+            if (
+                prop.value.type === AST_NODE_TYPES.Literal &&
+                typeof prop.value.value === 'string'
+            ) {
+                return prop.value.value;
+            }
+
+            throw new Error(
+                `[${MODULE_NAME}] namespace must be a string literal at ${stringifyObj(prop.loc)}`,
+            );
+        }
+    }
+
+    return undefined;
+}
 
 function isMessagesCall(node: TSESTree.Node): node is TSESTree.CallExpression {
     if (node.type !== AST_NODE_TYPES.CallExpression) {
@@ -303,6 +335,7 @@ export async function parseTranslationsFile(
     let messages: MessageWithPlacementMeta[] = [];
     const exportAliases: ExportAliases = {};
     let declarationType: DeclarationType = 'createMessages';
+    let namespace: string | undefined;
 
     const ast = await parseToAst({
         filename: args.filePath,
@@ -348,15 +381,22 @@ export async function parseTranslationsFile(
                     }
 
                     messages = getMessagesFromObjectExpression(arg);
+                    namespace = getNamespaceFromCallExpression(node);
                 }
             },
         },
     });
 
-    return {
+    const result: ParseTranslationsFileResult = {
         filePath: args.filePath,
         messages,
         exportAliases,
         declarationType,
     };
+
+    if (namespace) {
+        result.namespace = namespace;
+    }
+
+    return result;
 }
