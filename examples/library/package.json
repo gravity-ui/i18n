@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "i18n:types": "i18n-cli generate-types src --output src/translations.generated.ts --manifest translations.manifest.json"
+    "i18n:types": "i18n-cli generate-types src --output src/translations.generated.ts"
   },
   "dependencies": {
     "@gravity-ui/i18n-react": "workspace:*",

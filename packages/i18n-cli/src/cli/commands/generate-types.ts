@@ -2,11 +2,7 @@ import {mkdir, writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
 
 import {loadProjectConfig} from '../../config/loadProjectConfig';
-import {
-    collectNamespaces,
-    generateTranslationsManifest,
-    generateTranslationsTypesContent,
-} from '../../generateTranslationsTypes';
+import {collectNamespaces, generateTranslationsTypesContent} from '../../generateTranslationsTypes';
 import {parseProjectTranslations} from '../../parseProjectTranslations';
 import {formatCode, log, toAbsolutePath, toRelativePath} from '../../shared';
 import {Commands} from '../constants';
@@ -17,7 +13,6 @@ type Options = {
     path: string;
     output: string;
     typeName: string;
-    manifest?: string;
 };
 
 const writeOutput = async (path: string, content: string) => {
@@ -46,12 +41,6 @@ const runGenerateTypes = async (argv: Options) => {
 
     const keysCount = namespaces.reduce((acc, {messages}) => acc + messages.length, 0);
     log(`${argv.output} generated: ${namespaces.length} namespaces, ${keysCount} keys`);
-
-    if (argv.manifest) {
-        const manifest = generateTranslationsManifest(namespaces);
-        await writeOutput(argv.manifest, JSON.stringify(manifest, null, 4) + '\n');
-        log(`${argv.manifest} generated`);
-    }
 };
 
 const DESCRIPTION = `Генерирует тип словаря для переводов, которые сервис регистрирует снаружи:
@@ -78,11 +67,6 @@ export const generateTypes: Command<Commands.GenerateTypes, Options> = createCom
             .option('type-name', {
                 describe: 'Имя генерируемого типа',
                 default: 'PartialTranslations',
-                type: 'string',
-            })
-            .option('manifest', {
-                alias: 'm',
-                describe: 'Путь к JSON-файлу со списком ключей и исходными текстами',
                 type: 'string',
             });
     },

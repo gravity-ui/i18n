@@ -1,8 +1,4 @@
-import {
-    collectNamespaces,
-    generateTranslationsManifest,
-    generateTranslationsTypesContent,
-} from '../generateTranslationsTypes';
+import {collectNamespaces, generateTranslationsTypesContent} from '../generateTranslationsTypes';
 import {generateTranslationsFileContent} from '../generateTranslationsFile';
 import {loadProjectConfig} from '../config/loadProjectConfig';
 import {parseTranslationsFile} from '../parseTranslationsFile';
@@ -118,16 +114,5 @@ export type PartialTranslations = {
         expect(() => collectNamespaces(files)).toThrow(
             'Namespace "InviteDialog" is used in more than one file: A/i18n.ts and B/i18n.ts',
         );
-    });
-
-    it('should generate manifest with source texts', async () => {
-        const namespaces = collectNamespaces([await parse('InviteDialog/i18n.ts', inviteDialog)]);
-
-        expect(generateTranslationsManifest(namespaces)).toEqual({
-            InviteDialog: {
-                'action_send-invitation': {ru: 'Пригласить'},
-                send: {ru: 'Отправить', en: 'Send'},
-            },
-        });
     });
 });

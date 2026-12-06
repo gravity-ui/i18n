@@ -1,5 +1,3 @@
-import type {MessageValue} from '@gravity-ui/i18n-types';
-
 import type {ParseTranslationsFileResult} from './parseTranslationsFile';
 import {MODULE_NAME, toRelativePath} from './shared';
 
@@ -8,9 +6,6 @@ export type NamespaceMessages = {
     filePath: string;
     messages: ParseTranslationsFileResult['messages'];
 };
-
-/** `{[namespace]: {[key]: {[locale]: text}}}` - source texts to hand over for translation */
-export type TranslationsManifest = Record<string, Record<string, Record<string, MessageValue>>>;
 
 const IDENTIFIER_REGEXP = /^[A-Za-z_$][\w$]*$/;
 
@@ -95,32 +90,4 @@ export function generateTranslationsTypesContent(
         '',
         ...localesText,
     ].join('\n');
-}
-
-export function generateTranslationsManifest(
-    namespaces: NamespaceMessages[],
-): TranslationsManifest {
-    const manifest: TranslationsManifest = {};
-
-    for (const {namespace, messages} of namespaces) {
-        const keys: TranslationsManifest[string] = {};
-
-        for (const {message, meta} of messages
-            .slice()
-            .sort((a, b) => compare(a.meta.objectKey, b.meta.objectKey))) {
-            const texts: Record<string, MessageValue> = {};
-
-            for (const [locale, value] of Object.entries(message)) {
-                if (locale !== 'meta' && value !== null) {
-                    texts[locale] = value as MessageValue;
-                }
-            }
-
-            keys[meta.objectKey] = texts;
-        }
-
-        manifest[namespace] = keys;
-    }
-
-    return manifest;
 }

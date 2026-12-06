@@ -18,12 +18,8 @@ export type {GenerateTranslationsFileParams} from './generateTranslationsFile';
 
 export {parseProjectTranslations} from './parseProjectTranslations';
 
-export {
-    collectNamespaces,
-    generateTranslationsTypesContent,
-    generateTranslationsManifest,
-} from './generateTranslationsTypes';
-export type {NamespaceMessages, TranslationsManifest} from './generateTranslationsTypes';
+export {collectNamespaces, generateTranslationsTypesContent} from './generateTranslationsTypes';
+export type {NamespaceMessages} from './generateTranslationsTypes';
 
 export {defineConfig} from './config/defineConfig';
 export type {ProjectConfig} from './config/types';
