@@ -1,3 +1,17 @@
+## 3.3.0 (2026-12-07)
+
+### 🚀 Features
+
+- register translations from outside by namespace (PoC) ([#91](https://github.com/gravity-ui/i18n/pull/91))
+
+### 🧱 Updated Dependencies
+
+- Updated @gravity-ui/i18n-cli to 1.7.0
+
+### ❤️ Thank You
+
+- dgaponov
+
 ## 3.2.0 (2026-11-03)
 
 ### 🚀 Features

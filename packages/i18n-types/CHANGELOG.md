@@ -1,3 +1,7 @@
+## 1.5.0 (2026-12-07)
+
+This was a version bump only for @gravity-ui/i18n-types to align it with other projects, there were no code changes.
+
 ## 1.4.0 (2026-03-16)
 
 This was a version bump only for @gravity-ui/i18n-types to align it with other projects, there were no code changes.
