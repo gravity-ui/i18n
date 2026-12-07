@@ -42,16 +42,18 @@ export function createIntl<AvailableLocale extends string>(
 
     const coreIntl = createCoreIntl(currentLocale, cache);
 
-    // Formatters for texts taken from another language, see shouldFormatBySourceLocale
-    const sourceLocaleIntls = new Map<string, ReturnType<typeof createCoreIntl>>();
+    const messageIntls = new Map([[currentLocale, coreIntl]]);
 
     const formatMessage = ((descriptor: LocalizedMessageDescriptor, ...rest: unknown[]) => {
         const sourceLocale = descriptor.locale;
-        let targetIntl = coreIntl;
-
-        if (sourceLocale && shouldFormatBySourceLocale(currentLocale, sourceLocale)) {
-            targetIntl = sourceLocaleIntls.get(sourceLocale) ?? createCoreIntl(sourceLocale);
-            sourceLocaleIntls.set(sourceLocale, targetIntl);
+        const messageLocale =
+            sourceLocale && shouldFormatBySourceLocale(currentLocale, sourceLocale)
+                ? sourceLocale
+                : currentLocale;
+        let targetIntl = messageIntls.get(messageLocale);
+        if (!targetIntl) {
+            targetIntl = createCoreIntl(messageLocale);
+            messageIntls.set(messageLocale, targetIntl);
         }
 
         return (targetIntl.formatMessage as (...args: unknown[]) => unknown)(descriptor, ...rest);
@@ -118,8 +120,6 @@ export function createIntl<AvailableLocale extends string>(
 
         clearCacheOnPlace(cache);
         currentLocale = locale;
-        coreIntl.locale = locale;
-        coreIntl.defaultLocale = locale;
     };
 
     return {

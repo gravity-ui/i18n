@@ -105,12 +105,19 @@ describe('external messages', () => {
 
         intl.registerMessages(
             'kk',
-            {Tasks: {tasks: '{count, plural, one {# тапсырма} other {# тапсырма}}'}},
+            {Tasks: {tasks: '{count, plural, one {one} other {other}}'}},
             {fallbackLocales: ['ru']},
         );
         intl.setLocale('kk');
 
-        expect(t('tasks', {count: 5})).toBe('5 тапсырма');
+        expect(t('tasks', {count: 1})).toBe('one');
+        expect(t('tasks', {count: 21})).toBe('other');
+
+        intl.setLocale('ru');
+        expect(t('tasks', {count: 21})).toBe('21 задача');
+
+        intl.setLocale('kk');
+        expect(t('tasks', {count: 21})).toBe('other');
     });
 
     it('should merge repeated registrations', () => {
