@@ -1,13 +1,18 @@
 import type React from 'react';
 
 import {
+    type LocalizedMessageDescriptor,
     clearCacheOnPlace,
+    createExternalMessagesRegistry,
     getFallbackLocalesList,
     getFormatters,
     getIntlFormatters,
     isFallbackOnEmptyString,
     onErrorFactory,
+    shouldFormatBySourceLocale,
+    validateExternalFallbackLocales,
     validateLocale,
+    withExternalLocales,
 } from '@gravity-ui/i18n-core';
 import {createIntl as coreCreateIntl, createIntlCache} from 'react-intl';
 
@@ -21,16 +26,36 @@ export function createIntl<AvailableLocale extends string>(
     let currentLocale = config.locale;
 
     const cache = createIntlCache();
+    const externalMessages = createExternalMessagesRegistry();
 
-    const coreIntl = coreCreateIntl(
-        {
-            defaultLocale: currentLocale,
-            fallbackOnEmptyString: isFallbackOnEmptyString(config),
-            ...config,
-            onError: onErrorFactory({onError: config.onError}),
-        },
-        cache,
-    );
+    const createCoreIntl = (locale: string, intlCache = createIntlCache()) =>
+        coreCreateIntl(
+            {
+                fallbackOnEmptyString: isFallbackOnEmptyString(config),
+                ...config,
+                locale,
+                defaultLocale: locale,
+                onError: onErrorFactory({onError: config.onError}),
+            },
+            intlCache,
+        );
+
+    const coreIntl = createCoreIntl(currentLocale, cache);
+
+    // Formatters for texts taken from another language, see shouldFormatBySourceLocale
+    const sourceLocaleIntls = new Map<string, ReturnType<typeof createCoreIntl>>();
+
+    const formatMessage = ((descriptor: LocalizedMessageDescriptor, ...rest: unknown[]) => {
+        const sourceLocale = descriptor.locale;
+        let targetIntl = coreIntl;
+
+        if (sourceLocale && shouldFormatBySourceLocale(currentLocale, sourceLocale)) {
+            targetIntl = sourceLocaleIntls.get(sourceLocale) ?? createCoreIntl(sourceLocale);
+            sourceLocaleIntls.set(sourceLocale, targetIntl);
+        }
+
+        return (targetIntl.formatMessage as (...args: unknown[]) => unknown)(descriptor, ...rest);
+    }) as typeof coreIntl.formatMessage;
 
     const resolvedIntlConfig: ResolvedIntlConfig<AvailableLocale> = {
         defaultRichTextElements: coreIntl.defaultRichTextElements,
@@ -55,7 +80,10 @@ export function createIntl<AvailableLocale extends string>(
         defaultFallback: config.defaultFallback ?? 'empty-string',
         disableUseLocaleLangAsFallback: config.disableUseLocaleLangAsFallback ?? false,
         getCurrentFallbackLocales: function () {
-            return getFallbackLocalesList(currentLocale, this);
+            return getFallbackLocalesList(
+                currentLocale,
+                withExternalLocales(this, externalMessages),
+            );
         },
 
         textComponent: coreIntl.textComponent,
@@ -68,9 +96,11 @@ export function createIntl<AvailableLocale extends string>(
         throw new Error('');
     }
 
-    const createMessages = factoryCreateMessagesFunction(resolvedIntlConfig, {
-        formatMessage: coreIntl.formatMessage,
-    });
+    const createMessages = factoryCreateMessagesFunction(
+        resolvedIntlConfig,
+        {formatMessage},
+        externalMessages,
+    );
 
     const intlFormatters = getIntlFormatters<React.ReactNode>(coreIntl);
     const formatters = getFormatters(coreIntl.formatters);
@@ -80,9 +110,11 @@ export function createIntl<AvailableLocale extends string>(
             return;
         }
 
-        if (!validateLocale(locale, resolvedIntlConfig)) {
+        if (!validateLocale(locale, withExternalLocales(resolvedIntlConfig, externalMessages))) {
             return;
         }
+
+        validateExternalFallbackLocales(locale, resolvedIntlConfig, externalMessages);
 
         clearCacheOnPlace(cache);
         currentLocale = locale;
@@ -97,5 +129,6 @@ export function createIntl<AvailableLocale extends string>(
         createMessages,
         useMessages: createMessages,
         setLocale,
+        registerMessages: externalMessages.register,
     };
 }

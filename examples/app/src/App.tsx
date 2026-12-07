@@ -11,6 +11,7 @@ import {
 import {intl, setLocale} from '@shared/i18n';
 import {CreateImagePage} from './units/compute/pages/CreateImagePage';
 import {ImageOverviewPage} from './units/compute/pages/ImageOverviewPage';
+import {ExternalTranslationsPage} from './pages/ExternalTranslationsPage';
 
 const Layout = () => {
     return (
@@ -52,6 +53,9 @@ const Layout = () => {
                     <div>
                         <Link to="/compute/some-id/overview">Просмотр образа</Link>
                     </div>
+                    <div>
+                        <Link to="/external-translations">Словари снаружи</Link>
+                    </div>
                 </div>
                 <hr />
             </div>
@@ -65,6 +69,7 @@ const routes = createRoutesFromElements([
         <Route element={<MainPage />} index />
         <Route element={<CreateImagePage />} path="/compute/create-image" />
         <Route element={<ImageOverviewPage />} path="/compute/some-id/overview" />
+        <Route element={<ExternalTranslationsPage />} path="/external-translations" />
     </Route>,
 ]);
 

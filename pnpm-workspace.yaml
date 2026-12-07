@@ -1,6 +1,6 @@
 packages:
   - 'packages/*'
-  - 'example'
+  - 'examples/*'
 
 catalog:
   'eslint': '^9.15.0'

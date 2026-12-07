@@ -5,6 +5,7 @@ import {red} from 'picocolors';
 import {Command, CommandContext} from './types';
 import {createKeys} from './commands/create-keys';
 import {findUnused} from './commands/find-unused';
+import {generateTypes} from './commands/generate-types';
 import {loadProjectConfig} from '../config/loadProjectConfig';
 
 export const run = async () => {
@@ -29,7 +30,7 @@ export const run = async () => {
 
     const ctx: CommandContext = {bin, cwd, name, projectConfig};
 
-    const commands: Command<string>[] = [createKeys, findUnused];
+    const commands: Command<string>[] = [createKeys, findUnused, generateTypes];
 
     commands.forEach((cmd) => {
         const {command, description, options, action} = cmd(ctx);

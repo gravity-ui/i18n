@@ -19,5 +19,22 @@ export {getIntlFormatters, getFormatters} from './utils/baseTypes';
 
 export {factoryCreateMessageFunctions} from './components/factoryCreateMessageFunctions';
 export {factoryCreateMessagesFunction} from './components/factoryCreateMessagesFunction';
+export type {
+    CreateMessagesOptions,
+    LocalizedMessageDescriptor,
+} from './components/factoryCreateMessagesFunction';
+
+export {
+    createExternalMessagesRegistry,
+    isExternalMessageDefined,
+    shouldFormatBySourceLocale,
+    validateExternalFallbackLocales,
+    withExternalLocales,
+} from './utils/externalMessages';
+export type {
+    ExternalMessages,
+    ExternalMessagesRegistry,
+    RegisterMessagesOptions,
+} from './utils/externalMessages';
 
 export {TECH_LOCALE} from '@gravity-ui/i18n-types';

@@ -19,6 +19,8 @@ export interface FormattedMessageProps<
         React.ReactNode | PrimitiveType | FormatXMLElementFn<React.ReactNode>
     >,
 > extends MessageDescriptor {
+    /** Locale the text was taken from, when it differs from the current one */
+    locale?: string;
     values?: V;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     tagName?: React.ElementType<any>;
@@ -44,6 +46,7 @@ function FormattedMessage(props: FormattedMessageProps) {
         id,
         description,
         defaultMessage,
+        locale,
         values,
         children,
         tagName: Component = textComponent,
@@ -51,7 +54,7 @@ function FormattedMessage(props: FormattedMessageProps) {
         intlFormatters: {formatMessage},
     } = props;
 
-    const descriptor = {id, description, defaultMessage};
+    const descriptor = {id, description, defaultMessage, locale};
     const nodes: React.ReactNode = formatMessage(descriptor, values, {
         ignoreTag,
     });
