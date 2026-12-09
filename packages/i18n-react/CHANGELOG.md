@@ -1,3 +1,13 @@
+## 1.6.1 (2026-12-09)
+
+### 🩹 Fixes
+
+- **i18n-react:** format messages using the active locale ([4cb735b](https://github.com/gravity-ui/i18n/commit/4cb735b))
+
+### ❤️ Thank You
+
+- nikita-jpg @nikita-jpg
+
 ## 1.6.0 (2026-12-07)
 
 ### 🚀 Features
